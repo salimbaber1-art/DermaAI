@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: dermaai-backend
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn dermaai.wsgi:application --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: EMAIL_HOST_USER
+        value: ayyubulhassan14@gmail.com
+      - key: EMAIL_HOST_PASSWORD
+        value: "cuiw gvxh vobo tzlb"
+      - key: ADMIN_EMAIL
+        value: ayyubulhassan14@gmail.com
